@@ -1,0 +1,1405 @@
+```html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deluxe Digital Empire | ڈی لکس ڈیجیٹل ایمپائر</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans Arabic & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Configuration: Luxury Navy & Gold Theme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        urdu: ['"Noto Sans Arabic"', 'sans-serif'],
+                        brand: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050a14',
+                            900: '#0a1224',
+                            800: '#101d36',
+                            700: '#182a4d',
+                        },
+                        gold: {
+                            200: '#fae8b4',
+                            300: '#f5d98e',
+                            400: '#e6be63',
+                            500: '#d4af37',
+                            600: '#a88620',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050a14;
+            color: #f1f5f9;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            overflow-x: hidden;
+        }
+        .brand-font {
+            font-family: 'Montserrat', sans-serif;
+            direction: ltr;
+            display: inline-block;
+        }
+        .gold-text {
+            background: linear-gradient(135deg, #fae8b4 0%, #d4af37 55%, #a88620 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-bg {
+            background: linear-gradient(135deg, #e6be63 0%, #d4af37 60%, #a88620 100%);
+        }
+        .glass {
+            background: rgba(10, 18, 36, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+        }
+        .glass-strong {
+            background: rgba(10, 18, 36, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+        }
+        .card-hover {
+            transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.16);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- ==================== MANDATORY AUTHENTICATION GATE ==================== -->
+    <div id="auth-gate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950 overflow-y-auto">
+        <!-- Ambient Background Glows -->
+        <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-gold-500/10 blur-[130px] pointer-events-none"></div>
+        <div class="fixed bottom-0 right-1/4 w-[380px] h-[380px] rounded-full bg-blue-600/15 blur-[110px] pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-md glass-strong rounded-3xl p-6 sm:p-8 shadow-2xl my-8">
+            <!-- Branding -->
+            <div class="text-center mb-7">
+                <div class="w-16 h-16 mx-auto rounded-2xl gold-bg flex items-center justify-center shadow-lg shadow-gold-500/25 mb-4">
+                    <span class="brand-font font-extrabold text-navy-950 text-2xl">D</span>
+                </div>
+                <h1 class="brand-font text-xl sm:text-2xl font-extrabold tracking-wide text-white">
+                    Deluxe <span class="gold-text">Digital Empire</span>
+                </h1>
+                <p class="text-gold-300 text-sm font-semibold mt-1">ڈی لکس ڈیجیٹل ایمپائر</p>
+                <p class="text-slate-300 text-xs sm:text-sm mt-3 leading-relaxed">
+                    24 سے زائد مکمل اردو گائیڈز (پاکستانی کھانے، موٹر سائیکل مرمت، چھوٹے کاروباری منصوبے اور موبائل مرمت) تک رسائی کے لیے اکاؤنٹ بنانا یا لاگ ان کرنا لازمی ہے۔
+                </p>
+            </div>
+
+            <!-- Tabs: Login / Sign Up -->
+            <div class="grid grid-cols-2 gap-2 p-1.5 bg-navy-950/80 rounded-2xl border border-gold-500/20 mb-6">
+                <button id="tab-login" type="button" onclick="switchAuthTab('login')"
+                    class="py-2.5 rounded-xl text-sm font-bold transition-all gold-bg text-navy-950 shadow">
+                    لاگ ان کریں
+                </button>
+                <button id="tab-signup" type="button" onclick="switchAuthTab('signup')"
+                    class="py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all">
+                    نیا اکاؤنٹ بنائیں
+                </button>
+            </div>
+
+            <!-- Error Message Box -->
+            <div id="auth-error" class="hidden mb-4 p-3 rounded-xl bg-red-500/15 border border-red-500/40 text-red-200 text-xs sm:text-sm"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">ای میل ایڈریس</label>
+                    <input type="email" id="login-email" required dir="ltr" placeholder="example@mail.com"
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-right placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">پاس ورڈ</label>
+                    <input type="password" id="login-password" required dir="ltr" placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-right placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl gold-bg text-navy-950 font-bold text-sm sm:text-base hover:opacity-95 transition-all shadow-lg shadow-gold-500/20">
+                    لاگ ان کریں
+                </button>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signup-form" class="hidden space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">مکمل نام</label>
+                    <input type="text" id="signup-name" required placeholder="اپنا مکمل نام لکھیں"
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">ای میل ایڈریس</label>
+                    <input type="email" id="signup-email" required dir="ltr" placeholder="example@mail.com"
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-right placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-300 mb-1.5">پاس ورڈ (کم از کم 6 حروف)</label>
+                    <input type="password" id="signup-password" required minlength="6" dir="ltr" placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-right placeholder-slate-500 focus:outline-none focus:border-gold-400">
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-xl gold-bg text-navy-950 font-bold text-sm sm:text-base hover:opacity-95 transition-all shadow-lg shadow-gold-500/20">
+                    اکاؤنٹ بنائیں اور شروع کریں
+                </button>
+            </form>
+
+            <!-- Quick Guest/Demo Access -->
+            <div class="mt-6 pt-5 border-t border-gold-500/15 text-center">
+                <button type="button" id="guest-btn"
+                    class="w-full py-2.5 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-gold-500/25 text-gold-300 text-xs sm:text-sm font-semibold transition-colors">
+                    فوری طور پر بطور مہمان (Demo Account) داخل ہوں
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APPLICATION ==================== -->
+    <div id="main-app" class="hidden flex-col min-h-screen pb-24 md:pb-10">
+
+        <!-- Sticky Top Header -->
+        <header class="sticky top-0 z-40 glass-strong border-b border-gold-500/25">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 shrink-0 cursor-pointer" onclick="setCategory('all')">
+                    <div class="w-10 h-10 rounded-xl gold-bg flex items-center justify-center shadow-md shadow-gold-500/20">
+                        <span class="brand-font font-extrabold text-navy-950 text-lg">D</span>
+                    </div>
+                    <div class="leading-tight hidden sm:block">
+                        <div class="brand-font text-sm font-extrabold text-white">
+                            Deluxe <span class="gold-text">Digital Empire</span>
+                        </div>
+                        <div class="text-[11px] text-gold-300/90">ڈی لکس ڈیجیٹل ایمپائر</div>
+                    </div>
+                </div>
+
+                <!-- Header Search Bar (Desktop) -->
+                <div class="hidden md:block flex-1 max-w-md relative mx-4">
+                    <input id="header-search-input" type="text" placeholder="تلاش کریں (مثلاً: بریانی، چارجنگ، آئل، اچار)..."
+                        class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-xs sm:text-sm placeholder-slate-400 focus:outline-none focus:border-gold-400 transition-colors">
+                    <svg class="w-4 h-4 text-gold-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                    </svg>
+                </div>
+
+                <!-- User Actions -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <button onclick="setCategory('saved')"
+                        class="px-3 py-2 rounded-xl bg-navy-800/80 hover:bg-navy-700 border border-gold-500/25 text-gold-300 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                        <span>★</span>
+                        <span class="hidden sm:inline">پسندیدہ</span>
+                        <span id="header-saved-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500/20 text-gold-200">0</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 bg-navy-950/80 px-3 py-1.5 rounded-xl border border-gold-500/20">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="user-display-name" class="text-xs font-semibold text-gold-200 max-w-[100px] truncate">صارف</span>
+                    </div>
+
+                    <button id="logout-btn" title="لاگ آؤٹ"
+                        class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-200 text-xs font-semibold transition-colors flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                        </svg>
+                        <span class="hidden sm:inline">لاگ آؤٹ</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 flex-grow">
+
+            <!-- Dashboard Hero & Stats -->
+            <section class="glass rounded-3xl p-5 sm:p-8 mb-6 border border-gold-500/25 relative overflow-hidden">
+                <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-semibold mb-3">
+                            مکمل ہنر، کاروبار اور گھریلو رہنمائی کا مرکز
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white leading-snug">
+                            خوش آمدید، <span id="welcome-user-name" class="gold-text">دوست</span>!
+                        </h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                            <span class="brand-font text-gold-200 font-semibold">Deluxe Digital Empire</span> میں پاکستانی کھانے، موٹر سائیکل مرمت، چھوٹے کاروباری منصوبے اور موبائل مرمت کی 24 سے زائد عملی اور آسان گائیڈز دستیاب ہیں۔
+                        </p>
+
+                        <!-- Mobile Search Bar -->
+                        <div class="md:hidden mt-4 relative">
+                            <input id="mobile-search-input" type="text" placeholder="تلاش کریں (مثلاً: بریانی، چارجنگ، آئل)..."
+                                class="w-full pr-10 pl-4 py-3 rounded-xl bg-navy-950/90 border border-gold-500/25 text-white text-sm placeholder-slate-400 focus:outline-none focus:border-gold-400">
+                            <svg class="w-5 h-5 text-gold-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="lg:col-span-5 grid grid-cols-3 gap-3">
+                        <div class="bg-navy-950/75 border border-gold-500/20 rounded-2xl p-4 text-center">
+                            <div id="stat-total" class="text-2xl sm:text-3xl font-extrabold gold-text">24</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">مکمل گائیڈز</div>
+                        </div>
+                        <div class="bg-navy-950/75 border border-gold-500/20 rounded-2xl p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white">4</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">بنیادی حصے</div>
+                        </div>
+                        <div class="bg-navy-950/75 border border-gold-500/20 rounded-2xl p-4 text-center cursor-pointer hover:border-gold-400 transition-colors" onclick="setCategory('saved')">
+                            <div id="stat-saved" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0</div>
+                            <div class="text-[11px] sm:text-xs text-slate-300 mt-1">پسندیدہ</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Category Jump Cards -->
+            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                <button onclick="setCategory('recipes')" class="glass card-hover rounded-2xl p-4 text-right flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl shrink-0">🍛</div>
+                    <div>
+                        <div class="font-bold text-white text-sm">پاکستانی کھانے</div>
+                        <div class="text-[11px] text-gold-300">6 مستند ریسیپیز</div>
+                    </div>
+                </button>
+                <button onclick="setCategory('bike')" class="glass card-hover rounded-2xl p-4 text-right flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl shrink-0">🏍️</div>
+                    <div>
+                        <div class="font-bold text-white text-sm">موٹر سائیکل مرمت</div>
+                        <div class="text-[11px] text-gold-300">6 عملی گائیڈز</div>
+                    </div>
+                </button>
+                <button onclick="setCategory('business')" class="glass card-hover rounded-2xl p-4 text-right flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-2xl shrink-0">💼</div>
+                    <div>
+                        <div class="font-bold text-white text-sm">کاروباری منصوبے</div>
+                        <div class="text-[11px] text-gold-300">6 منافع بخش آئیڈیاز</div>
+                    </div>
+                </button>
+                <button onclick="setCategory('mobile')" class="glass card-hover rounded-2xl p-4 text-right flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-2xl shrink-0">📱</div>
+                    <div>
+                        <div class="font-bold text-white text-sm">موبائل مرمت</div>
+                        <div class="text-[11px] text-gold-300">6 بنیادی طریقے</div>
+                    </div>
+                </button>
+            </section>
+
+            <!-- Category Filter Tabs -->
+            <section class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-6">
+                <button data-cat="all" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all gold-bg text-navy-950">
+                    تمام حصے (24)
+                </button>
+                <button data-cat="recipes" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass text-slate-200 hover:border-gold-400 transition-all">
+                    پاکستانی کھانے (6)
+                </button>
+                <button data-cat="bike" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass text-slate-200 hover:border-gold-400 transition-all">
+                    موٹر سائیکل مرمت (6)
+                </button>
+                <button data-cat="business" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass text-slate-200 hover:border-gold-400 transition-all">
+                    چھوٹے کاروباری منصوبے (6)
+                </button>
+                <button data-cat="mobile" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass text-slate-200 hover:border-gold-400 transition-all">
+                    موبائل مرمت (6)
+                </button>
+                <button data-cat="saved" class="cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass text-gold-300 hover:border-gold-400 transition-all flex items-center gap-1.5">
+                    <span>★ پسندیدہ</span>
+                    <span id="saved-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold-500/20 text-gold-200">0</span>
+                </button>
+            </section>
+
+            <!-- Results Count & Active Filter Label -->
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h3 id="section-heading" class="text-lg font-bold text-white">تمام گائیڈز</h3>
+                <span id="results-count" class="text-xs text-gold-300">24 نتائج</span>
+            </div>
+
+            <!-- Cards Grid -->
+            <section id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></section>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 glass rounded-3xl mt-4">
+                <div class="text-4xl mb-3">🔍</div>
+                <p class="text-gold-300 font-bold text-lg mb-2">کوئی نتیجہ نہیں ملا</p>
+                <p class="text-slate-400 text-sm mb-4">براہِ کرم کوئی دوسرا لفظ تلاش کریں یا تمام حصے دیکھیں۔</p>
+                <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl gold-bg text-navy-950 font-bold text-xs sm:text-sm">
+                    تمام گائیڈز دکھائیں
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-14 border-t border-gold-500/20 bg-navy-900/50 py-8 px-4">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+                <div>
+                    <div class="brand-font text-base font-extrabold text-white">Deluxe <span class="gold-text">Digital Empire</span></div>
+                    <p class="text-xs text-slate-400 mt-1">ڈی لکس ڈیجیٹل ایمپائر — ہنر، کاروبار اور روزمرہ کی رہنمائی کا اردو پلیٹ فارم۔</p>
+                </div>
+                <div class="text-xs text-slate-400">
+                    © 2026 <span class="text-gold-300 font-semibold">Deluxe Digital Empire</span>۔ جملہ حقوق محفوظ ہیں۔
+                </div>
+            </div>
+        </footer>
+
+        <!-- Mobile Bottom Navigation Bar -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-strong border-t border-gold-500/30 px-1 py-2 flex items-center justify-around">
+            <button data-cat="all" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-gold-400 px-2 py-1">
+                <span class="text-lg leading-none">🏠</span>
+                <span class="text-[10px] font-medium">ہوم</span>
+            </button>
+            <button data-cat="recipes" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1">
+                <span class="text-lg leading-none">🍛</span>
+                <span class="text-[10px]">کھانے</span>
+            </button>
+            <button data-cat="bike" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1">
+                <span class="text-lg leading-none">🏍️</span>
+                <span class="text-[10px]">بائیک</span>
+            </button>
+            <button data-cat="business" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1">
+                <span class="text-lg leading-none">💼</span>
+                <span class="text-[10px]">کاروبار</span>
+            </button>
+            <button data-cat="mobile" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1">
+                <span class="text-lg leading-none">📱</span>
+                <span class="text-[10px]">موبائل</span>
+            </button>
+            <button data-cat="saved" class="bottom-nav-btn flex flex-col items-center gap-0.5 text-slate-300 px-2 py-1">
+                <span class="text-lg leading-none">★</span>
+                <span class="text-[10px]">محفوظ</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== DETAIL MODAL ==================== -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="glass-strong w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl p-6 sm:p-8 relative shadow-2xl">
+            <button id="close-modal" aria-label="بند کریں"
+                class="absolute top-4 left-4 w-9 h-9 rounded-full bg-navy-950/90 border border-gold-500/35 text-gold-300 flex items-center justify-center hover:bg-gold-500 hover:text-navy-950 transition-colors">
+                ✕
+            </button>
+
+            <div class="flex flex-wrap items-center gap-2 mb-3 pr-1">
+                <span id="modal-badge" class="px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs font-semibold"></span>
+                <span id="modal-difficulty" class="px-2.5 py-1 rounded-full bg-navy-800 border border-slate-600/50 text-slate-200 text-xs"></span>
+                <span id="modal-meta" class="text-xs text-emerald-300 font-medium"></span>
+            </div>
+
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold text-white mb-3"></h3>
+            <p id="modal-summary" class="text-slate-300 text-sm leading-relaxed mb-5"></p>
+
+            <!-- Warning / Safety Tip Box -->
+            <div id="modal-tip-box" class="hidden mb-5 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 text-amber-200 text-xs sm:text-sm leading-relaxed">
+                <strong class="text-amber-300">اہم احتیاط / ٹپ:</strong> <span id="modal-tip-text"></span>
+            </div>
+
+            <!-- Extra Box (Ingredients / Tools / Requirements) -->
+            <div id="modal-extra-box" class="hidden mb-6 p-4 rounded-2xl bg-navy-950/80 border border-gold-500/20">
+                <h4 id="modal-extra-title" class="text-gold-300 font-bold text-sm mb-2.5"></h4>
+                <ul id="modal-extra-list" class="list-disc list-inside space-y-1.5 text-slate-200 text-sm"></ul>
+            </div>
+
+            <!-- Steps -->
+            <div class="mb-6">
+                <h4 class="text-gold-300 font-bold text-base mb-3">مکمل طریقہ کار / لائحہ عمل</h4>
+                <ol id="modal-steps" class="list-decimal list-inside space-y-3 text-slate-200 text-sm leading-relaxed"></ol>
+            </div>
+
+            <!-- Modal Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-gold-500/20">
+                <div class="flex items-center gap-2">
+                    <button id="modal-save-btn"
+                        class="px-4 py-2.5 rounded-xl bg-navy-950/90 border border-gold-500/30 text-gold-300 text-xs sm:text-sm font-semibold hover:bg-gold-500/15 transition-colors">
+                        ☆ پسندیدہ میں محفوظ کریں
+                    </button>
+                    <button id="modal-copy-btn"
+                        class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-600/50 text-slate-200 text-xs sm:text-sm font-semibold transition-colors">
+                        کاپی کریں
+                    </button>
+                </div>
+                <button onclick="closeDetailModal()"
+                    class="px-5 py-2.5 rounded-xl gold-bg text-navy-950 font-bold text-xs sm:text-sm hover:opacity-90 transition-opacity">
+                    بند کریں
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-navy-900 border border-gold-400/60 text-gold-200 text-xs sm:text-sm font-medium shadow-2xl"></div>
+
+    <!-- Application Script (localStorage Auth + 24 Detailed Guides) -->
+    <script>
+        // =================== 24 RICH URDU GUIDES ===================
+        const GUIDES = [
+            // ---------- 1. پاکستانی کھانے (6 Recipes) ----------
+            {
+                id: "r1",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🍛",
+                title: "کراچی بیف بریانی",
+                meta: "وقت: 1 گھنٹہ 30 منٹ | 6 افراد",
+                difficulty: "درمیانہ",
+                tip: "چاول ہمیشہ 70 فیصد ہی ابالیں اور دم کے وقت توے کا استعمال کریں تاکہ نیچے سے جلے نہیں۔",
+                summary: "مصالحہ دار، خوشبودار اور اصلی کراچی اسٹائل بیف بریانی بنانے کا مستند طریقہ، نرم گوشت اور آلو کے ساتھ۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "باسمتی چاول: 1 کلو (آدھا گھنٹہ بھگوئے ہوئے)",
+                    "بیف (بغیر ہڈی یا مکس): 1 کلو",
+                    "آلو: 4 عدد (بڑے ٹکڑوں میں کٹے ہوئے)",
+                    "دہی: 1 کپ، پیاز: 4 عدد (باریک کٹی ہوئی)",
+                    "ٹماٹر: 4 عدد، ادرک لہسن پیسٹ: 2 کھانے کے چمچ",
+                    "بریانی مصالحہ، پودینہ، دھنیا، سبز مرچیں اور زردے کا رنگ"
+                ],
+                steps: [
+                    "تیل گرم کریں اور پیاز کو سنہرا فرائی کر کے آدھی پیاز الگ نکال لیں۔",
+                    "اسی تیل میں ادرک لہسن پیسٹ، بیف، ٹماٹر اور آلو شامل کر کے اچھی طرح بھونیں۔",
+                    "دہی، بریانی مصالحہ اور پانی ڈال کر گوشت گلنے تک پکائیں۔ جب تیل اوپر آ جائے تو قورمہ تیار ہے۔",
+                    "علیحدہ پتیلے میں نمک اور ثابت گرم مصالحہ ڈال کر چاول 70 فیصد ابال لیں اور چھان لیں۔",
+                    "بڑے دیگچے میں پہلے قورمہ، پھر ابلے چاول، دھنیا، پودینہ، تلی پیاز اور زردے کا رنگ تہہ در تہہ لگائیں۔",
+                    "ڈھکن پر کپڑا لپیٹ کر ہلکی آنچ پر 15 سے 20 منٹ دم دیں اور گرما گرم پیش کریں۔"
+                ]
+            },
+            {
+                id: "r2",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🍲",
+                title: "لاہوری چکن کڑاہی",
+                meta: "وقت: 40 منٹ | 4 افراد",
+                difficulty: "آسان",
+                tip: "کڑاہی میں ٹماٹر کاٹ کر رکھنے کے بجائے دو حصوں میں رکھیں، یوں چھلکا آسانی سے اتر جاتا ہے۔",
+                summary: "فوڈ اسٹریٹ لاہور کی مشہور تازہ ٹماٹر، کالی مرچ اور باریک ادرک والی چکن کڑاہی۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "چکن: 1 کلو (چھوٹی بوٹیاں)",
+                    "ٹماٹر: آدھا کلو (دو حصوں میں کٹے ہوئے)",
+                    "ادرک لہسن پیسٹ: 2 کھانے کے چمچ",
+                    "کالی مرچ، کٹی لال مرچ، زیرہ، نمک حسبِ ذائقہ",
+                    "باریک کٹا ادرک، سبز مرچیں، مکھن اور ہرا دھنیا"
+                ],
+                steps: [
+                    "کڑاہی میں گھی یا تیل گرم کریں اور چکن کو نمک ڈال کر 5 منٹ تیز آنچ پر فرائی کریں۔",
+                    "ادرک لہسن پیسٹ ڈال کر خوشبو آنے تک بھونیں۔",
+                    "ٹماٹر اوپر رکھ کر ڈھک دیں تاکہ چھلکا نرم ہو جائے، پھر چمٹے سے چھلکے اتار لیں۔",
+                    "ٹماٹر اچھی طرح میش کریں اور کٹی لال مرچ، زیرہ اور کالی مرچ ڈال کر تیل الگ ہونے تک بھونیں۔",
+                    "آخر میں ایک چمچ مکھن، ادرک، سبز مرچیں اور دھنیا چھڑک کر نان کے ساتھ پیش کریں۔"
+                ]
+            },
+            {
+                id: "r3",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🥩",
+                title: "پشاوری چپلی کباب",
+                meta: "وقت: 35 منٹ | 6 افراد",
+                difficulty: "درمیانہ",
+                tip: "کبابوں کو ٹوٹنے سے بچانے کے لیے قیمے میں مکئی کا آٹا اور ایک انڈا اچھی طرح مکس کریں۔",
+                summary: "انار دانے اور ثابت دھنیے کی خوشبو والے خستہ اور رسیلے پشاوری چپلی کباب۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "بیف قیمہ: 1 کلو (چربی سمیت)",
+                    "پیاز: 2 عدد (باریک چوپ کی ہوئی، پانی نچوڑ کر)",
+                    "ٹماٹر: 2 عدد (بیج نکال کر باریک کٹے ہوئے)",
+                    "انار دانہ: 2 کھانے کے چمچ، بھنا ہوا ثابت دھنیا: 2 چمچ",
+                    "مکئی کا آٹا یا بیسن: آدھا کپ، انڈا: 1 عدد، ہری مرچیں"
+                ],
+                steps: [
+                    "ایک بڑے برتن میں قیمہ اور تمام خشک مصالحے، انار دانہ اور کٹا دھنیا ڈالیں۔",
+                    "چوپ کی ہوئی پیاز، ہری مرچیں، دھنیا، مکئی کا آٹا اور انڈا ڈال کر 10 منٹ اچھی طرح گوندھیں۔",
+                    "قیمے کے بڑے اور چپٹے کباب بنائیں اور ہر کباب پر ٹماٹر کا ایک پتلا ٹکڑا دبا دیں۔",
+                    "توے یا فرائنگ پین میں درمیانی آنچ پر دونوں طرف سے سنہرا ہونے تک فرائی کریں۔",
+                    "پودینے کی چٹنی اور نان کے ساتھ پیش کریں۔"
+                ]
+            },
+            {
+                id: "r4",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🥘",
+                title: "بیف نہاری",
+                meta: "وقت: 3 گھنٹے | 6 افراد",
+                difficulty: "تفصیلی",
+                tip: "آٹا ڈالنے سے پہلے اسے پانی میں اچھی طرح پھینٹ لیں تاکہ شوربے میں گٹھلیاں نہ بنیں۔",
+                summary: "گاڑھے شوربے، نلی کی ہڈیوں اور مکھن جیسے نرم گوشت کے ساتھ روایتی بیف نہاری۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "بیف بونگ (بڑے ٹکڑے): 1 کلو",
+                    "نلی کی ہڈیاں: 2 سے 3 عدد",
+                    "نہاری مصالحہ: 4 کھانے کے چمچ",
+                    "گندم کا آٹا یا میدہ: آدھا کپ",
+                    "گھی: 1 کپ، ادرک، لیموں اور سبز دھنیا"
+                ],
+                steps: [
+                    "گھی گرم کر کے گوشت اور ہڈیوں کو ادرک لہسن پیسٹ کے ساتھ اچھی طرح بھونیں۔",
+                    "نہاری مصالحہ اور نمک ڈال کر مزید 5 منٹ بھونیں۔",
+                    "زیادہ مقدار میں پانی ڈال کر ڈھک دیں اور ہلکی آنچ پر ڈھائی سے تین گھنٹے پکائیں۔",
+                    "گوشت گل جانے پر پانی میں گھلا آٹا تھوڑا تھوڑا کر کے شامل کریں اور مسلسل چمچ چلائیں۔",
+                    "شوربہ گاڑھا ہونے پر پیاز کا تڑکا لگا کر ادرک، لیموں اور سبز مرچ کے ساتھ پیش کریں۔"
+                ]
+            },
+            {
+                id: "r5",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🥣",
+                title: "حیدرآبادی حلیم",
+                meta: "وقت: 2 گھنٹے 30 منٹ | 8 افراد",
+                difficulty: "تفصیلی",
+                tip: "دالوں اور گندم کو کم از کم 4 گھنٹے یا رات بھر بھگو کر رکھنے سے پکنے کا وقت آدھا رہ جاتا ہے۔",
+                summary: "ریشے دار گوشت اور مخملی دالوں کے امتزاج کے ساتھ ذائقہ دار حیدرآبادی حلیم۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "گندم اور جو: آدھا آدھا کپ (بھگوئے ہوئے)",
+                    "چنے، مسور، مونگ اور ماش کی دال: ایک چوتھائی کپ ہر ایک",
+                    "بیف یا چکن: 750 گرام",
+                    "پیاز: 3 عدد (سنہری تلی ہوئی)",
+                    "حلیم مصالحہ، ہلدی، لال مرچ، گھی، لیموں اور ادرک"
+                ],
+                steps: [
+                    "گندم، جو اور تمام دالوں کو ہلدی و نمک کے ساتھ اچھی طرح گلا کر بلینڈر یا گھوٹنے سے باریک کر لیں۔",
+                    "دوسرے برتن میں گوشت کو پیاز، ادرک لہسن اور حلیم مصالحے کے ساتھ گلا کر ریشہ ریشہ کر لیں۔",
+                    "اب گلی ہوئی دالوں اور گوشت کے مصالحے کو ایک بڑے پتیلے میں ملا دیں۔",
+                    "ہلکی آنچ پر گھوٹنے کی مدد سے 20 سے 30 منٹ تک گھوٹیں تاکہ مکمل لیس دار بن جائے۔",
+                    "اوپر سے تلی پیاز، ادرک، سبز مرچ، چاٹ مصالحہ اور لیموں ڈال کر پیش کریں۔"
+                ]
+            },
+            {
+                id: "r6",
+                category: "recipes",
+                categoryLabel: "پاکستانی کھانے",
+                icon: "🍮",
+                title: "شاہی سوجی کا حلوہ",
+                meta: "وقت: 25 منٹ | 4 افراد",
+                difficulty: "آسان",
+                tip: "حلوہ ہمیشہ ہلکی آنچ پر بھونیں تاکہ سوجی جلے بغیر خوبصورت سنہری رنگ اور خوشبو دے۔",
+                summary: "ناشتے میں حلوہ پوری کے ساتھ پیش کیا جانے والا نرم، دانے دار اور خوشبودار شاہی حلوہ۔",
+                extraTitle: "اجزاء",
+                extraItems: [
+                    "سوجی: 1 کپ",
+                    "چینی: 1 کپ (یا حسبِ ذائقہ)",
+                    "دیسی گھی یا تیل: آدھا کپ",
+                    "پانی: 3 کپ",
+                    "سبز الائچی: 4 عدد، زردے کا رنگ اور کٹے بادام پستے"
+                ],
+                steps: [
+                    "ایک برتن میں پانی، چینی، الائچی اور چٹکی بھر زردے کا رنگ ڈال کر 5 منٹ ابالیں (شیرہ تیار کر لیں)۔",
+                    "کڑاہی میں گھی گرم کر کے سوجی ڈالیں اور ہلکی آنچ پر ہلکا سنہرا ہونے تک بھونیں۔",
+                    "جب خوشبو آنے لگے تو احتیاط سے گرم شیرہ تھوڑا تھوڑا کر کے شامل کریں اور چمچ چلاتے رہیں۔",
+                    "پانی خشک ہونے اور گھی کناروں پر آنے پر بادام پستے چھڑک کر دم دے دیں۔",
+                    "گرما گرم حلوہ پوری یا پراٹھے کے ساتھ پیش کریں۔"
+                ]
+            },
+
+            // ---------- 2. موٹر سائیکل مرمت (6 Guides) ----------
+            {
+                id: "b1",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "🛢️",
+                title: "انجن آئل تبدیل کرنا",
+                meta: "مدت: 15 منٹ | بنیادی سطح",
+                difficulty: "آسان",
+                tip: "گرم انجن میں آئل تیزی سے نکلتا ہے، لیکن احتیاط رکھیں تاکہ ہاتھ نہ جلیں۔",
+                summary: "موٹر سائیکل کے انجن کی عمر بڑھانے کے لیے ہر 1000 تا 1500 کلومیٹر بعد خود آئل تبدیل کریں۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "نیا انجن آئل (20W-50 یا کمپنی کے مطابق)",
+                    "17mm یا 19mm رنچ / پانی",
+                    "پرانا آئل جمع کرنے کے لیے کھلا برتن",
+                    "صاف کپڑا اور کیپ (Funnel)"
+                ],
+                steps: [
+                    "موٹر سائیکل کو ڈبل اسٹینڈ پر کھڑا کریں اور انجن 2 منٹ چلا کر بند کر دیں۔",
+                    "انجن کے نیچے برتن رکھیں اور ڈرین بولٹ (Drain Bolt) رنچ سے کھولیں۔",
+                    "سارا پرانا آئل نکل جانے پر نٹ صاف کر کے دوبارہ مضبوطی سے بند کر دیں (زیادہ زور نہ لگائیں)۔",
+                    "اب آئل ڈالنے والے سوراخ (Dipstick) سے کیپ کی مدد سے نیا آئل ڈالیں۔",
+                    "لیول چیک کر کے کیپ بند کریں اور انجن اسٹارٹ کر کے لیکج چیک کریں۔"
+                ]
+            },
+            {
+                id: "b2",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "⛓️",
+                title: "چین کی سیٹنگ اور چکنائی",
+                meta: "مدت: 20 منٹ | بنیادی سطح",
+                difficulty: "آسان",
+                tip: "چین کو کبھی زیادہ سخت (Tight) نہ کریں؛ 1 انچ کے قریب ہلکی لچک ضروری ہوتی ہے۔",
+                summary: "ڈھیلی یا خشک چین آواز کرتی ہے اور خطرناک بھی ہوتی ہے۔ اسے صحیح ایڈجسٹ اور لبریکیٹ کریں۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "چین اسپرے یا صاف انجن آئل",
+                    "پچھلے ایکسل کے سائز کا رنچ",
+                    "چین کور کھولنے کے لیے 10mm پانی"
+                ],
+                steps: [
+                    "موٹر سائیکل کو ڈبل اسٹینڈ پر کھڑا کریں اور چین کور کے نٹ کھولیں۔",
+                    "انگلی سے چین کو اوپر نیچے ہلا کر دیکھیں کہ لچک کتنی ہے۔",
+                    "پچھلے پہیے کا مین ایکسل نٹ ہلکا ڈھیلا کریں۔",
+                    "دونوں اطراف کے ایڈجسٹر نٹس کو برابر گھمائیں تاکہ پہیہ سیدھا رہے۔",
+                    "چین پر اسپرے یا آئل لگا کر پہیہ ہاتھ سے گھمائیں اور ایکسل نٹ دوبارہ مضبوط کر دیں۔"
+                ]
+            },
+            {
+                id: "b3",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "⚡",
+                title: "اسپارک پلگ کی صفائی",
+                meta: "مدت: 10 منٹ | بنیادی سطح",
+                difficulty: "آسان",
+                tip: "پلگ کی چوڑیاں ہمیشہ پہلے ہاتھ سے چڑھائیں تاکہ انجن ہیڈ کی چوڑی خراب نہ ہو۔",
+                summary: "اگر موٹر سائیکل اسٹارٹ ہونے میں تنگ کرے یا مسنگ کرے تو اسپارک پلگ صاف کرنا بہترین حل ہے۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "پلگ پانی (Spark Plug Wrench)",
+                    "باریک ریگ مال یا پرانا ٹوتھ برش",
+                    "صاف خشک کپڑا"
+                ],
+                steps: [
+                    "انجن بند کر کے پلگ کی کیپ (Adapter) کو کھینچ کر اتار دیں۔",
+                    "پلگ پانی کی مدد سے اسپارک پلگ کو مخالف سمت گھما کر کھولیں۔",
+                    "پلگ کی نوک پر جمع سیاہ کاربن کو ریگ مال یا برش سے ہلکے ہاتھ سے صاف کریں۔",
+                    "کپڑے سے پونچھ کر نوک کے درمیان مناسب فاصلہ چیک کریں۔",
+                    "پلگ کو واپس ہاتھ سے چوڑیوں پر چڑھا کر پانی سے مضبوط کریں اور کیپ لگا دیں۔"
+                ]
+            },
+            {
+                id: "b4",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "🛑",
+                title: "بریک شو کی تبدیلی اور ایڈجسٹمنٹ",
+                meta: "مدت: 25 منٹ | درمیانی سطح",
+                difficulty: "درمیانہ",
+                tip: "بریک سیٹ کرنے کے بعد پہلے کم رفتار پر چلا کر بریک کی گرفت ضرور ٹیسٹ کریں۔",
+                summary: "محفوظ سفر کے لیے بریک شو چیک کرنے، تبدیل کرنے اور ڈرم بریک ایڈجسٹ کرنے کا طریقہ۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "نئے بریک شو (بائیک کے ماڈل کے مطابق)",
+                    "19mm اور 14mm رنچ، پلاس",
+                    "ریگ مال اور صاف کپڑا"
+                ],
+                steps: [
+                    "بائیک کو ڈبل اسٹینڈ پر کھڑا کر کے بریک راڈ کا نٹ کھولیں اور پچھلے پہیے کا ایکسل نکال کر پہیہ باہر کریں۔",
+                    "بریک پلیٹ نکال کر گھسے ہوئے بریک شو اتار دیں اور ڈرم کے اندر دھول صاف کریں۔",
+                    "نئے بریک شو اسپرنگ سمیت اپنی جگہ پر لگائیں اور ڈرم میں واپس فٹ کریں۔",
+                    "پہیہ دوبارہ لگا کر ایکسل ٹائٹ کریں اور بریک راڈ کے نٹ کو مناسب گرفت کے مطابق ایڈجسٹ کریں۔",
+                    "یقینی بنائیں کہ پہیہ آزادانہ گھوم رہا ہو اور بریک دبانے پر فوراً رکتا ہو۔"
+                ]
+            },
+            {
+                id: "b5",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "💨",
+                title: "ایئر فلٹر کی صفائی",
+                meta: "مدت: 15 منٹ | بنیادی سطح",
+                difficulty: "آسان",
+                tip: "فوم والے ایئر فلٹر کو دھو کر مکمل خشک کریں، ورنہ انجن میں پانی جا سکتا ہے۔",
+                summary: "صاف ایئر فلٹر پیٹرول کی بچت اور موٹر سائیکل کے بہترین پک اپ (Pick-up) کے لیے نہایت ضروری ہے۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "اسکرو ڈرائیور (پیچ کس)",
+                    "تھوڑا سا پیٹرول یا صابن والا پانی (فوم فلٹر کے لیے)",
+                    "صاف کپڑا"
+                ],
+                steps: [
+                    "سائیڈ کور کھولیں اور ایئر فلٹر باکس کے پیچ کھول کر فلٹر باہر نکالیں۔",
+                    "اگر فلٹر فوم کا ہے تو اسے ہلکے پیٹرول یا صابن سے دھو کر نچوڑ لیں اور دھوپ میں خشک کریں۔",
+                    "اگر کاغذی فلٹر ہو تو اسے دھونے کے بجائے ہوا مار کر صاف کریں یا نیا لگائیں۔",
+                    "فلٹر باکس کے اندر کا حصہ کپڑے سے صاف کر کے فلٹر واپس فٹ کریں اور کور بند کر دیں۔"
+                ]
+            },
+            {
+                id: "b6",
+                category: "bike",
+                categoryLabel: "موٹر سائیکل مرمت",
+                icon: "🛞",
+                title: "ٹائر پنچر کا بنیادی حل",
+                meta: "مدت: 20 منٹ | ایمرجنسی ہنر",
+                difficulty: "درمیانہ",
+                tip: "ٹیوب لیس ٹائر میں کیل نکالنے سے پہلے پنچر کٹ تیار رکھیں تاکہ ہوا کم ضائع ہو۔",
+                summary: "راستے میں پنچر ہونے کی صورت میں ٹیوب لیس ٹائر کی مرمت اور عام ٹائر کی ابتدائی دیکھ بھال۔",
+                extraTitle: "درکار اوزار",
+                extraItems: [
+                    "ٹیوب لیس پنچر کٹ (اسٹرپس، ٹول اور سلوشن)",
+                    "پلاس (کیل نکالنے کے لیے)",
+                    "پانی کی بوتل (لیکج چیک کرنے کے لیے) اور ایئر پمپ"
+                ],
+                steps: [
+                    "ٹائر پر تھوڑا صابن والا پانی ڈال کر بلبلوں کی مدد سے پنچر کی صحیح جگہ تلاش کریں۔",
+                    "پلاس سے کیل یا تیز دھار چیز باہر نکالیں۔",
+                    "راؤنڈ فائل ٹول کی مدد سے سوراخ کو ہلکا صاف اور چوڑا کریں۔",
+                    "پنچر اسٹرپ کو نیڈل ٹول میں ڈال کر سلوشن لگائیں اور سوراخ کے اندر دبا کر آہستہ سے کھینچ لیں۔",
+                    "اضافی ربڑ کاٹ دیں اور پمپ سے ہوا بھر کر دوبارہ پانی سے لیکج چیک کریں۔"
+                ]
+            },
+
+            // ---------- 3. چھوٹے کاروباری منصوبے (6 Plans) ----------
+            {
+                id: "s1",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "👕",
+                title: "آن لائن کپڑوں کا کاروبار",
+                meta: "سرمایہ: 25 سے 50 ہزار روپے | منافع: 25% تا 40%",
+                difficulty: "شروعاتی",
+                tip: "شروع میں کم اسٹاک لائیں اور صارفین کی پسند کے مطابق نئے ڈیزائن منگوائیں۔",
+                summary: "واٹس ایپ، فیس بک اور انسٹاگرام کے ذریعے گھر بیٹھے کپڑوں کی خرید و فروخت کا کامیاب ماڈل۔",
+                extraTitle: "ضروریات اور اخراجات",
+                extraItems: [
+                    "ہول سیل مارکیٹ سے 10 تا 15 ٹرینڈنگ سوٹ (25 تا 40 ہزار روپے)",
+                    "اچھی روشنی میں موبائل سے لی گئی تصاویر اور چھوٹی ویڈیوز",
+                    "کورئیر کمپنی (TCS, Leopards, Trax) پر کیش آن ڈیلیوری اکاؤنٹ"
+                ],
+                steps: [
+                    "مقامی ہول سیل مارکیٹ سے موسم کے مطابق معیاری کپڑے منتخب کریں۔",
+                    "فیس بک پیج اور انسٹاگرام اکاؤنٹ بنائیں اور روزانہ صاف ویڈیوز و تصاویر اپلوڈ کریں۔",
+                    "کسٹمرز کو واٹس ایپ پر فوری اور شائستہ جواب دیں، قیمت اور سائز واضح رکھیں۔",
+                    "پیکنگ خوبصورت اور محفوظ رکھیں تاکہ گاہک دوبارہ آرڈر کرے اور ریویو دے۔"
+                ]
+            },
+            {
+                id: "s2",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "🍱",
+                title: "گھر بیٹھے ٹفن سروس",
+                meta: "سرمایہ: 15 سے 30 ہزار روپے | منافع: 35% تا 50%",
+                difficulty: "آسان",
+                tip: "ماہانہ پیکیج (Subscription) دینے سے آمدنی مستقل ہو جاتی ہے اور ضیاع کم ہوتا ہے۔",
+                summary: "دفاتر کے ملازمین اور ہاسٹل کے طلبہ کے لیے صاف ستھرا اور لذیذ گھریلو کھانے کا کاروبار۔",
+                extraTitle: "ضروریات اور اخراجات",
+                extraItems: [
+                    "معیاری فوڈ باکس یا ڈسپوزایبل کنٹینرز",
+                    "ہفتہ وار متوازن اور مزیدار مینو",
+                    "وقت پر ڈیلیوری کے لیے ایک رائیڈر یا بائیک کا انتظام"
+                ],
+                steps: [
+                    "اپنے قریبی دفاتر، مارکیٹ اور ہاسٹلز میں سادہ پمفلٹ یا واٹس ایپ میسج بھیجیں۔",
+                    "پہلے دن کے لیے چھوٹا ٹرائل آرڈر یا رعایت دیں تاکہ لوگ ذائقہ آزما سکیں۔",
+                    "کھانے کے معیار، صفائی اور وقت کی پابندی پر کبھی سمجھوتہ نہ کریں۔",
+                    "10 سے 15 مستقل گاہک بننے کے بعد مینو میں بریانی اور اسپیشل ڈشز شامل کریں۔"
+                ]
+            },
+            {
+                id: "s3",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "🎧",
+                title: "موبائل اسیسریز کی دکان",
+                meta: "سرمایہ: 30 سے 60 ہزار روپے | منافع: 40% تا 60%",
+                difficulty: "درمیانی",
+                tip: "چارجرز اور کیبلز پر 7 دن کی چیکنگ وارنٹی دیں، اس سے گاہک کا اعتماد فوراً بڑھتا ہے۔",
+                summary: "چارجرز، کیبلز، ہینڈ فری اور موبائل کورز کا کم سرمائے میں زیادہ منافع دینے والا کاروبار۔",
+                extraTitle: "تیزی سے بکنے والی اشیاء",
+                extraItems: [
+                    "فاسٹ چارجنگ کیبلز اور ایڈاپٹرز",
+                    "گلاس پروٹیکٹرز اور اسٹائلش موبائل کورز",
+                    "ائیربڈز، پاور بینکس اور نیک بینڈز"
+                ],
+                steps: [
+                    "بڑی ہول سیل مارکیٹ سے کم ریٹ پر معیاری اسیسریز خریدیں۔",
+                    "مصروف جگہ چھوٹا کاؤنٹر لگائیں یا آن لائن سوشل میڈیا اسٹور چلائیں۔",
+                    "مقامی موبائل شاپس سے بھی پروٹیکٹر لگانے اور فروخت کا رابطہ رکھیں۔",
+                    "منافع کا بڑا حصہ نئے ماڈلز کے اسٹاک میں دوبارہ لگائیں۔"
+                ]
+            },
+            {
+                id: "s4",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "📣",
+                title: "سوشل میڈیا منیجمنٹ سروس",
+                meta: "سرمایہ: 0 سے 10 ہزار روپے | منافع: 80%+",
+                difficulty: "ہنر مند",
+                tip: "شروع میں ایک یا دو مقامی کاروباروں کے لیے کم فیس پر کام کر کے پورٹ فولیو بنائیں۔",
+                summary: "مقامی دکانداروں، ریسٹورنٹس اور آن لائن برانڈز کے فیس بک و انسٹاگرام پیجز چلا کر کمائی۔",
+                extraTitle: "مفید ٹولز",
+                extraItems: [
+                    "اسمارٹ فون یا لیپ ٹاپ اور تیز انٹرنیٹ",
+                    "Canva اور CapCut جیسے آسان ڈیزائن ٹولز",
+                    "فیس بک ایڈز اور بنیادی کیپشن رائٹنگ کا علم"
+                ],
+                steps: [
+                    "پوسٹ ڈیزائن اور مختصر ویڈیو ایڈیٹنگ کے 5 سے 8 بہترین نمونے تیار کریں۔",
+                    "اپنے شہر کے ریسٹورنٹس، کلینک اور کپڑوں کے برانڈز سے رابطہ کریں۔",
+                    "ماہانہ پیکیج (مثلاً 15 پوسٹس اور پیج مینجمنٹ) کی پیشکش کریں۔",
+                    "وقت پر کام مکمل کر کے اچھے نتائج دکھائیں اور کلائنٹس کی تعداد بڑھائیں۔"
+                ]
+            },
+            {
+                id: "s5",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "🧸",
+                title: "کھلونے اور اسٹیشنری کا آن لائن اسٹور",
+                meta: "سرمایہ: 20 سے 40 ہزار روپے | منافع: 30% تا 45%",
+                difficulty: "آسان",
+                tip: "تعلیمی کھلونوں اور منفرد گفٹ آئٹمز کی والدین میں ہمیشہ زیادہ مانگ رہتی ہے۔",
+                summary: "اسکول بیگز، کلر سیٹس اور بچوں کے تعلیمی کھلونوں کا منافع بخش آن لائن کاروبار۔",
+                extraTitle: "ضروریات",
+                extraItems: [
+                    "ہول سیل مارکیٹ سے پین، پنسلز، ڈائریز اور تعلیمی کھلونے",
+                    "پیکیجنگ کے لیے مضبوط کارٹن اور گفٹ ریپنگ پیپر",
+                    "واٹس ایپ بزنس کیٹلاگ اور فیس بک مارکیٹ پلیس"
+                ],
+                steps: [
+                    "ایسے کھلونے اور اسٹیشنری چنیں جو عام دکانوں پر آسانی سے نہ ملیں۔",
+                    "بچوں کی سالگرہ اور اسکول کھلنے کے سیزن کے لیے خاص بنڈل آفرز بنائیں۔",
+                    "فیس بک کے مقامی گروپس اور والدین کی کمیونٹی میں تشہیر کریں۔",
+                    "محفوظ پیکنگ کے ساتھ وقت پر ڈیلیوری یقینی بنائیں۔"
+                ]
+            },
+            {
+                id: "s6",
+                category: "business",
+                categoryLabel: "چھوٹے کاروباری منصوبے",
+                icon: "🫙",
+                title: "گھر کا اچار اور چٹنی کاروبار",
+                meta: "سرمایہ: 10 سے 20 ہزار روپے | منافع: 45% تا 65%",
+                difficulty: "آسان",
+                tip: "صاف شیشے یا فوڈ گریڈ جار اور اپنا خوبصورت لیبل پروڈکٹ کی قیمت اور بھروسا بڑھا دیتا ہے۔",
+                summary: "خالص مصالحوں اور سرسوں کے تیل سے گھر میں اچار، چٹنیاں اور مربے بنا کر فروخت کریں۔",
+                extraTitle: "ضروری اشیاء",
+                extraItems: [
+                    "موسمی سبزیاں و پھل (آم، لیموں، مرچ، لہسن)",
+                    "خالص سرسوں کا تیل اور ثابت مصالحے",
+                    "فوڈ گریڈ جار، سیل پیکنگ اور برانڈ اسٹیکر"
+                ],
+                steps: [
+                    "اپنی خاص اور مزیدار ترکیب کے ساتھ 2 سے 3 اقسام کے اچار یا چٹنیاں تیار کریں۔",
+                    "چھوٹے ٹیسٹنگ جار (250 گرام) بنائیں تاکہ لوگ کم قیمت میں خرید کر آزما سکیں۔",
+                    "رشتہ داروں، ہمسایوں، جنرل اسٹورز اور آن لائن پیجز کے ذریعے آرڈرز لیں۔",
+                    "معیار اور خالص پن برقرار رکھ کر گاہکوں کے مستقل آرڈرز حاصل کریں۔"
+                ]
+            },
+
+            // ---------- 4. موبائل مرمت (6 Guides) ----------
+            {
+                id: "m1",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "🔌",
+                title: "چارجنگ پورٹ کی صفائی",
+                meta: "مدت: 5 منٹ | احتیاطی طریقہ",
+                difficulty: "آسان",
+                tip: "دھاتی سوئی یا سیفٹی پن ہرگز استعمال نہ کریں، اس سے اندر کی پن ٹوٹ سکتی ہے۔",
+                summary: "اکثر چارجر ڈھیلا ہونے یا چارجنگ نہ ہونے کی وجہ پورٹ میں جمی مٹی یا روئی ہوتی ہے۔",
+                extraTitle: "محفوظ اوزار",
+                extraItems: [
+                    "لکڑی کی باریک ٹوتھ پک",
+                    "نرم اور خشک ٹوتھ برش",
+                    "روشنی کے لیے دوسری ٹارچ"
+                ],
+                steps: [
+                    "سب سے پہلے موبائل کو مکمل پاور آف کر لیں۔",
+                    "ٹارچ کی روشنی میں چارجنگ پورٹ کے اندر دیکھیں کہ روئی یا گرد کہاں پھنسی ہے۔",
+                    "لکڑی کی ٹوتھ پک سے ہلکے ہاتھ سے کچرا باہر نکالیں۔",
+                    "برش سے صفائی کر کے فون آن کریں اور چارجر لگا کر چیک کریں۔"
+                ]
+            },
+            {
+                id: "m2",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "🔋",
+                title: "ہینگ ہونے اور بیٹری کا حل",
+                meta: "مدت: 10 منٹ | سافٹ ویئر حل",
+                difficulty: "آسان",
+                tip: "فون کی بیٹری کو 20% سے کم اور بار بار 100% پر چارج چھوڑنے سے گریز کریں۔",
+                summary: "اگر فون سست ہو جائے یا بیٹری جلدی ختم ہو تو یہ بنیادی سیٹنگز فوری بہتری لاتی ہیں۔",
+                extraTitle: "بنیادی چیک لسٹ",
+                extraItems: [
+                    "اسٹوریج میں کم از کم 15% خالی جگہ",
+                    "غیر ضروری ایپس اور پرانی فائلز کا خاتمہ",
+                    "اورجنل چارجر اور کیبل کا استعمال"
+                ],
+                steps: [
+                    "سیٹنگز میں جا کر غیر ضروری ایپس اور پرانی ڈاؤن لوڈ فائلز ڈیلیٹ کریں۔",
+                    "بھاری ایپس کا Cache Clear کریں تاکہ میموری پر بوجھ کم ہو۔",
+                    "بیٹری سیٹنگز میں دیکھیں کون سی ایپ زیادہ بیٹری کھا رہی ہے اور اس کی بیک گراؤنڈ سرگرمی بند کریں۔",
+                    "ہفتے میں کم از کم ایک بار موبائل کو ری اسٹارٹ ضرور کریں۔"
+                ]
+            },
+            {
+                id: "m3",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "📱",
+                title: "اسکرین پروٹیکٹر لگانے کا طریقہ",
+                meta: "مدت: 5 منٹ | بنیادی ہنر",
+                difficulty: "آسان",
+                tip: "پروٹیکٹر ہمیشہ ایسے کمرے میں لگائیں جہاں پنکھا بند ہو تاکہ دھول کے ذرات اسکرین پر نہ گریں۔",
+                summary: "بغیر کسی بلبلے (Bubble) اور دھول کے گھر پر آسانی سے گلاس پروٹیکٹر لگائیں۔",
+                extraTitle: "درکار سامان",
+                extraItems: [
+                    "گیلا اور خشک وائپ (Wet & Dry Wipes)",
+                    "ڈسٹ اسٹیکر یا سادہ اسکاچ ٹیپ",
+                    "نیا ٹیمپرڈ گلاس پروٹیکٹر"
+                ],
+                steps: [
+                    "گیلے وائپ سے اسکرین صاف کریں اور پھر خشک کپڑے سے مکمل چمکا لیں۔",
+                    "ڈسٹ اسٹیکر کی مدد سے اسکرین پر رہ جانے والے باریک ذرات ہٹا دیں۔",
+                    "پروٹیکٹر کی پلاسٹک شیٹ اتاریں اور اوپری اسپیکر و کناروں سے سیدھ ملائیں۔",
+                    "درمیان میں انگلی سے ہلکا دبائیں؛ گلاس خود بخود چپک جائے گا اور ہوا نکل جائے گی۔"
+                ]
+            },
+            {
+                id: "m4",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "🔊",
+                title: "اسپیکر میں آواز کم یا پانی کا حل",
+                meta: "مدت: 10 منٹ | ایمرجنسی حل",
+                difficulty: "درمیانہ",
+                tip: "گیلے فون کو ہرگز ہیئر ڈرائر کی تیز گرم ہوا سے خشک نہ کریں اور چارجر بھی نہ لگائیں۔",
+                summary: "اسپیکر کی آواز دھیمی ہونے یا پانی چلے جانے کی صورت میں فوری اور محفوظ اقدامات۔",
+                extraTitle: "درکار اشیاء",
+                extraItems: [
+                    "نرم دانتوں کا برش",
+                    "خشک کاٹن کپڑا",
+                    "آواز سے پانی نکالنے والی فریکوئنسی/ایپ"
+                ],
+                steps: [
+                    "اگر پانی چلا جائے تو فوراً موبائل بند کریں اور اسپیکر کو نیچے کی طرف جھکا کر خشک کپڑے پر تھپتھپائیں۔",
+                    "بلوٹوتھ بند کر کے چیک کریں کہ فون کسی ایئربڈز سے تو نہیں جڑا ہوا۔",
+                    "اسپیکر جالی پر جمی مٹی کو نرم خشک برش سے ہلکے ہاتھ سے صاف کریں۔",
+                    "مکمل خشک ہونے کے بعد فون آن کر کے وائس ٹیسٹ یا اسپیکر کلینر ساؤنڈ چلائیں۔"
+                ]
+            },
+            {
+                id: "m5",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "🔄",
+                title: "سافٹ ویئر ری سیٹ اور ڈیٹا بیک اپ",
+                meta: "مدت: 20 منٹ | سافٹ ویئر رہنمائی",
+                difficulty: "درمیانہ",
+                tip: "ری سیٹ کرنے سے پہلے اپنے گوگل اکاؤنٹ کا پاس ورڈ اور واٹس ایپ چیٹس کا بیک اپ ضرور چیک کریں۔",
+                summary: "بار بار کریش ہونے یا وائرس جیسے مسائل حل کرنے کے لیے محفوظ ڈیٹا بیک اپ اور فیکٹری ری سیٹ۔",
+                extraTitle: "ضروری تیاری",
+                extraItems: [
+                    "کم از کم 50% بیٹری چارجنگ",
+                    "گوگل اکاؤنٹ (Gmail) اور پاس ورڈ",
+                    "تصاویر و ویڈیوز کا میموری کارڈ یا گوگل فوٹوز میں بیک اپ"
+                ],
+                steps: [
+                    "سب سے پہلے سیٹنگز میں جا کر گوگل اکاؤنٹ اور واٹس ایپ کا مکمل بیک اپ بنائیں۔",
+                    "اہم تصاویر اور دستاویزات کو لیپ ٹاپ یا گوگل ڈرائیو پر محفوظ کریں۔",
+                    "سیٹنگز > سسٹم > ری سیٹ آپشنز > Erase all data (Factory Reset) پر جائیں۔",
+                    "فون دوبارہ آن ہونے پر اپنا گوگل اکاؤنٹ لاگ ان کر کے بیک اپ بحال کریں۔"
+                ]
+            },
+            {
+                id: "m6",
+                category: "mobile",
+                categoryLabel: "موبائل مرمت",
+                icon: "📎",
+                title: "سم ٹرے پھنسنے کا محفوظ حل",
+                meta: "مدت: 5 منٹ | ہارڈویئر احتیاط",
+                difficulty: "آسان",
+                tip: "زیادہ زور لگانے سے مدر بورڈ یا سم ٹرے ٹوٹ سکتی ہے، ہمیشہ سیدھی اور ہلکی طاقت استعمال کریں۔",
+                summary: "بغیر موبائل کو نقصان پہنچائے پھنسی ہوئی سم یا میموری کارڈ ٹرے نکالنے کا طریقہ۔",
+                extraTitle: "محفوظ اوزار",
+                extraItems: [
+                    "اورجنل سم ایجیکٹر پن یا مضبوط پیپر کلپ",
+                    "روشنی کے لیے ٹارچ"
+                ],
+                steps: [
+                    "موبائل کو بند کر کے اچھی روشنی میں سم ٹرے کا چھوٹا سوراخ دیکھیں۔",
+                    "سم ایجیکٹر پن کو بالکل سیدھا سوراخ میں رکھ کر آہستہ اور مستقل دباؤ ڈالیں۔",
+                    "اگر ٹرے تھوڑی باہر آئے لیکن پھنسی ہو تو اسے جھٹکے سے نہ کھینچیں بلکہ ہلکا اوپر نیچے حرکت دیں۔",
+                    "اگر پھر بھی نہ نکلے تو کسی موبائل ٹیکنیشن سے چیک کروائیں تاکہ اندر کی پن محفوظ رہے۔"
+                ]
+            }
+        ];
+
+        // =================== LOCAL STORAGE STATE & AUTH ===================
+        const STORAGE_USERS_KEY = 'dde_users_v1';
+        const STORAGE_SESSION_KEY = 'dde_session_v1';
+        const STORAGE_BOOKMARKS_PREFIX = 'dde_bookmarks_';
+
+        let currentUser = null;
+        let savedIds = new Set();
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let currentModalId = null;
+
+        // Elements
+        const authGate = document.getElementById('auth-gate');
+        const mainApp = document.getElementById('main-app');
+        const authError = document.getElementById('auth-error');
+        const cardsGrid = document.getElementById('cards-grid');
+        const emptyState = document.getElementById('empty-state');
+        const headerSearchInput = document.getElementById('header-search-input');
+        const mobileSearchInput = document.getElementById('mobile-search-input');
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+        }
+
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || []; }
+            catch { return []; }
+        }
+
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        }
+
+        function loadBookmarks(userKey) {
+            try {
+                const raw = localStorage.getItem(STORAGE_BOOKMARKS_PREFIX + userKey);
+                savedIds = new Set(raw ? JSON.parse(raw) : []);
+            } catch {
+                savedIds = new Set();
+            }
+        }
+
+        function persistBookmarks() {
+            if (!currentUser) return;
+            const key = currentUser.email || 'guest';
+            localStorage.setItem(STORAGE_BOOKMARKS_PREFIX + key, JSON.stringify(Array.from(savedIds)));
+        }
+
+        // Auth Tab Switching
+        window.switchAuthTab = function(tab) {
+            authError.classList.add('hidden');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabLogin.className = 'py-2.5 rounded-xl text-sm font-bold transition-all gold-bg text-navy-950 shadow';
+                tabSignup.className = 'py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all';
+            } else {
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabSignup.className = 'py-2.5 rounded-xl text-sm font-bold transition-all gold-bg text-navy-950 shadow';
+                tabLogin.className = 'py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:text-white transition-all';
+            }
+        };
+
+        function showAuthError(msg) {
+            authError.textContent = msg;
+            authError.classList.remove('hidden');
+        }
+
+        function enterApp(userObj) {
+            currentUser = userObj;
+            localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(userObj));
+            loadBookmarks(userObj.email || 'guest');
+
+            const displayName = userObj.name || userObj.email?.split('@')[0] || 'معزز صارف';
+            document.getElementById('user-display-name').textContent = displayName;
+            document.getElementById('welcome-user-name').textContent = displayName;
+            document.getElementById('stat-total').textContent = GUIDES.length;
+
+            authGate.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            mainApp.classList.add('flex');
+            renderCards();
+        }
+
+        // Login Handler
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            authError.classList.add('hidden');
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            const users = getUsers();
+            const found = users.find(u => u.email === email && u.password === password);
+            if (found) {
+                enterApp({ name: found.name, email: found.email });
+                showToast("خوش آمدید! کامیابی سے لاگ ان ہو گئے۔");
+            } else {
+                showAuthError("ای میل یا پاس ورڈ درست نہیں ہے۔ اگر نیا اکاؤنٹ نہیں بنایا تو 'نیا اکاؤنٹ بنائیں' استعمال کریں۔");
+            }
+        });
+
+        // Sign Up Handler
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            authError.classList.add('hidden');
+            const name = document.getElementById('signup-name').value.trim();
+            const email = document.getElementById('signup-email').value.trim().toLowerCase();
+            const password = document.getElementById('signup-password').value;
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                showAuthError("یہ ای میل پہلے سے رجسٹرڈ ہے۔ براہِ کرم لاگ ان کریں۔");
+                return;
+            }
+            users.push({ name, email, password });
+            saveUsers(users);
+            enterApp({ name, email });
+            showToast("اکاؤنٹ کامیابی سے بن گیا! خوش آمدید۔");
+        });
+
+        // Guest / Demo Button
+        document.getElementById('guest-btn').addEventListener('click', () => {
+            enterApp({ name: 'مہمان صارف', email: 'guest' });
+            showToast("بطور مہمان خوش آمدید!");
+        });
+
+        // Logout Button
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+            currentUser = null;
+            savedIds.clear();
+            mainApp.classList.add('hidden');
+            mainApp.classList.remove('flex');
+            authGate.classList.remove('hidden');
+            showToast("آپ کامیابی سے لاگ آؤٹ ہو گئے ہیں۔");
+        });
+
+        // =================== RENDERING & FILTERS ===================
+        const CATEGORY_TITLES = {
+            all: 'تمام گائیڈز',
+            recipes: 'پاکستانی کھانے بنانے کے طریقے',
+            bike: 'موٹر سائیکل کی بنیادی مرمت',
+            business: 'چھوٹے کاروباری منصوبے',
+            mobile: 'موبائل مرمت کے بنیادی طریقے',
+            saved: 'آپ کی پسندیدہ (محفوظ شدہ) گائیڈز'
+        };
+
+        function updateBookmarkCounters() {
+            const count = savedIds.size;
+            document.getElementById('saved-count').textContent = count;
+            document.getElementById('header-saved-count').textContent = count;
+            document.getElementById('stat-saved').textContent = count;
+        }
+
+        function renderCards() {
+            updateBookmarkCounters();
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = GUIDES.filter(item => {
+                const matchCat = activeCategory === 'all'
+                    || (activeCategory === 'saved' && savedIds.has(item.id))
+                    || item.category === activeCategory;
+
+                const inExtras = (item.extraItems || []).some(x => x.toLowerCase().includes(q));
+                const matchQuery = !q
+                    || item.title.toLowerCase().includes(q)
+                    || item.summary.toLowerCase().includes(q)
+                    || item.categoryLabel.toLowerCase().includes(q)
+                    || inExtras;
+
+                return matchCat && matchQuery;
+            });
+
+            document.getElementById('section-heading').textContent = CATEGORY_TITLES[activeCategory] || 'نتائج';
+            document.getElementById('results-count').textContent = `${filtered.length} نتائج`;
+
+            if (filtered.length === 0) {
+                cardsGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            cardsGrid.innerHTML = filtered.map(item => {
+                const isSaved = savedIds.has(item.id);
+                return `
+                    <article class="glass rounded-3xl p-5 flex flex-col justify-between card-hover">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-2xl bg-navy-800 border border-gold-500/25 flex items-center justify-center text-2xl">
+                                    ${item.icon}
+                                </div>
+                                <button onclick="toggleSave('${item.id}')" aria-label="محفوظ کریں"
+                                    class="w-9 h-9 rounded-xl bg-navy-950/80 border border-gold-500/25 text-base flex items-center justify-center transition-colors ${isSaved ? 'text-gold-400 border-gold-400/70' : 'text-slate-400 hover:text-gold-300'}">
+                                    ${isSaved ? '★' : '☆'}
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-[11px] font-semibold text-gold-300 bg-gold-500/15 px-2.5 py-0.5 rounded-full">
+                                    ${item.categoryLabel}
+                                </span>
+                                <span class="text-[10px] text-slate-300 bg-navy-800 px-2 py-0.5 rounded-full">
+                                    ${item.difficulty}
+                                </span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+                            <p class="text-slate-300 text-xs leading-relaxed mb-4">${item.summary}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-gold-500/15 flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-emerald-300 truncate">${item.meta}</span>
+                            <button onclick="openDetailModal('${item.id}')"
+                                class="shrink-0 px-3.5 py-1.5 rounded-xl gold-bg text-navy-950 text-xs font-bold hover:opacity-90 transition-opacity">
+                                تفصیل دیکھیں
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        window.toggleSave = function(id) {
+            if (savedIds.has(id)) {
+                savedIds.delete(id);
+                showToast("پسندیدہ فہرست سے ہٹا دیا گیا۔");
+            } else {
+                savedIds.add(id);
+                showToast("پسندیدہ میں محفوظ ہو گیا!");
+            }
+            persistBookmarks();
+            renderCards();
+            if (currentModalId === id) updateModalSaveButton(id);
+        };
+
+        window.setCategory = function(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all gold-bg text-navy-950 flex items-center gap-1.5';
+                } else {
+                    const isSavedBtn = btn.dataset.cat === 'saved';
+                    btn.className = `cat-btn shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold glass ${isSavedBtn ? 'text-gold-300' : 'text-slate-200'} hover:border-gold-400 transition-all flex items-center gap-1.5`;
+                }
+            });
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                btn.classList.toggle('text-gold-400', btn.dataset.cat === cat);
+                btn.classList.toggle('text-slate-300', btn.dataset.cat !== cat);
+            });
+            renderCards();
+        };
+
+        window.resetFilters = function() {
+            searchQuery = '';
+            headerSearchInput.value = '';
+            mobileSearchInput.value = '';
+            setCategory('all');
+        };
+
+        document.querySelectorAll('.cat-btn, .bottom-nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => setCategory(btn.dataset.cat));
+        });
+
+        function handleSearch(val) {
+            searchQuery = val;
+            if (headerSearchInput.value !== val) headerSearchInput.value = val;
+            if (mobileSearchInput.value !== val) mobileSearchInput.value = val;
+            renderCards();
+        }
+        headerSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+        mobileSearchInput.addEventListener('input', (e) => handleSearch(e.target.value));
+
+        // =================== DETAIL MODAL & COPY ===================
+        const detailModal = document.getElementById('detail-modal');
+        const modalSaveBtn = document.getElementById('modal-save-btn');
+        const modalCopyBtn = document.getElementById('modal-copy-btn');
+
+        function updateModalSaveButton(id) {
+            const isSaved = savedIds.has(id);
+            modalSaveBtn.textContent = isSaved ? '★ محفوظ شدہ (ہٹائیں)' : '☆ پسندیدہ میں محفوظ کریں';
+        }
+
+        window.openDetailModal = function(id) {
+            const item = GUIDES.find(g => g.id === id);
+            if (!item) return;
+            currentModalId = id;
+
+            document.getElementById('modal-badge').textContent = item.categoryLabel;
+            document.getElementById('modal-difficulty').textContent = `سطح: ${item.difficulty}`;
+            document.getElementById('modal-meta').textContent = item.meta;
+            document.getElementById('modal-title').textContent = `${item.icon} ${item.title}`;
+            document.getElementById('modal-summary').textContent = item.summary;
+
+            const tipBox = document.getElementById('modal-tip-box');
+            if (item.tip) {
+                tipBox.classList.remove('hidden');
+                document.getElementById('modal-tip-text').textContent = item.tip;
+            } else {
+                tipBox.classList.add('hidden');
+            }
+
+            const extraBox = document.getElementById('modal-extra-box');
+            if (item.extraItems && item.extraItems.length) {
+                extraBox.classList.remove('hidden');
+                document.getElementById('modal-extra-title').textContent = item.extraTitle || 'ضروری معلومات';
+                document.getElementById('modal-extra-list').innerHTML = item.extraItems.map(x => `<li>${x}</li>`).join('');
+            } else {
+                extraBox.classList.add('hidden');
+            }
+
+            document.getElementById('modal-steps').innerHTML = item.steps.map(s => `<li>${s}</li>`).join('');
+            updateModalSaveButton(id);
+            modalSaveBtn.onclick = () => toggleSave(id);
+
+            modalCopyBtn.onclick = () => {
+                const text = `${item.title} (${item.categoryLabel})\n${item.meta}\n\n${item.extraTitle || 'ضروریات'}:\n- ${(item.extraItems || []).join('\n- ')}\n\nطریقہ کار:\n${item.steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n\n(Deluxe Digital Empire)`;
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast("مکمل گائیڈ کاپی ہو گئی ہے!");
+            };
+
+            detailModal.classList.remove('hidden');
+        };
+
+        window.closeDetailModal = function() {
+            detailModal.classList.add('hidden');
+            currentModalId = null;
+        };
+
+        document.getElementById('close-modal').addEventListener('click', closeDetailModal);
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeDetailModal();
+        });
+
+        // Auto-restore saved session on reload
+        (function init() {
+            try {
+                const savedSession = localStorage.getItem(STORAGE_SESSION_KEY);
+                if (savedSession) {
+                    enterApp(JSON.parse(savedSession));
+                }
+            } catch (err) {
+                console.warn("Session restore skipped:", err);
+            }
+        })();
+    </script>
+</body>
+</html>
+```
